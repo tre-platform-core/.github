@@ -1,10 +1,50 @@
-# Mini demo TRE based on AWS 
+# Trusted Research Environment on AWS
 
 ## tre-platform-core
 
-Private space for notes and setup for a small, personal, mini Trusted Research Environment (TRE).
+`tre-platform-core` is a small, AWS-based Trusted Research Environment (TRE)
+for working with sensitive research workloads in a controlled cloud
+environment. It is the platform and documentation space for the environment:
+the goal is to make account boundaries, access controls, data movement, and
+operational procedures explicit and reproducible.
 
-I'm following AWS's own guidance, mainly [Building Trusted Research Environments on AWS](https://aws.amazon.com/blogs/publicsector/building-trusted-research-environments-on-aws/), and documenting what I do along the way. It's a learning project and a work in progress. It is not a certified or audited environment.
+This project follows AWS guidance, mainly
+[Building Trusted Research Environments on
+AWS](https://aws.amazon.com/blogs/publicsector/building-trusted-research-environments-on-aws/),
+and uses AWS Control Tower and Account Factory as the foundation. It is a
+learning and engineering project, not a certified or audited service.
+
+## What the TRE is used for
+
+The TRE is intended to provide:
+
+- **Isolated research workspaces:** separate AWS accounts and workload
+  boundaries for projects or sensitivity tiers.
+- **Controlled access:** IAM Identity Center, least-privilege permission sets,
+  and separation between researchers, operators, and data stewards.
+- **Controlled data movement:** approved staging and release paths instead of
+  ad-hoc downloads, uploads, or unrestricted exports.
+- **Reproducible platform operations:** infrastructure, workflows, and
+  account configuration managed as code.
+- **A safe place to test TRE controls:** policies, Airlock-style transfer
+  workflows, CI/CD integrations, and operational procedures before they are
+  considered for wider use.
+
+The TRE is not intended to be a general-purpose cloud account, an unrestricted
+development environment, or a substitute for an institution's research
+governance, ethics review, data-sharing agreements, or information-security
+approval.
+
+## Where to look
+
+- **Platform foundation:** Control Tower, Account Factory, organizational
+  units, guardrails, identity, and account baselines.
+- **Security and data movement:** logging, encryption, access boundaries, and
+  reviewed ingress/egress workflows.
+- **CPE workflows:** reusable GitHub Actions and workflows for building and
+  deploying approved workloads into TRE accounts.
+- **Documentation:** design decisions, handover notes, operating guidance,
+  limitations, and known gaps.
 
 ## The approach
 
@@ -40,4 +80,7 @@ Some lessons from the AWS guidance:
 
 ## Status
 
-Early days. Nothing here should be treated as a production-ready or compliant setup.
+Early days. The environment is being built incrementally and may be
+reconfigured as the design is tested. Nothing here should be treated as
+production-ready, certified, compliant, or suitable for real research data
+without an explicit review and approval process.
