@@ -6,7 +6,7 @@
 for working with sensitive research workloads in a controlled cloud
 environment. It is the platform and documentation space for the environment:
 the goal is to make account boundaries, access controls, data movement, and
-operational procedures explicit and reproducible.
+operational procedures explicit and reproducible, using IaC to encode "everything as code".
 
 This project follows AWS guidance, mainly
 [Building Trusted Research Environments on
