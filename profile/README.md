@@ -8,6 +8,28 @@ environment. It is the platform and documentation space for the environment:
 the goal is to make account boundaries, access controls, data movement, and
 operational procedures explicit and reproducible, using IaC to encode "everything as code".
 
+In brief: tre-platform-core is the TRE infrastructure and governance service layer to create AWS infrastructure, like account setup etc., trough IaC. 
+
+**User facing**, reusable github workflows or actions, for example to create docker images or infrastructure via terraform can be found in [Cloud Platform Core](https://github.com/cloud-platform-core/) - the platform interface. 
+
+We split them to separate **platform foundations** from **shared delivery capabilities**:
+
+• tre-platform-core owns the TRE’s AWS reality: Control Tower, accounts, OUs, IAM, guardrails, logging, encryption, data movement, and platform governance.
+• cloud-platform-core owns reusable engineering automation: GitHub Actions, reusable workflows, Docker/ECR builds, Terraform pipelines, release checks, and deployment interfaces.
+
+This separation gives us:
+
+1. **Clear ownership**: infrastructure changes and CI/CD changes follow different review paths.
+2. **Smaller blast radius**: changing a workflow does not modify the TRE foundation.
+3. **WF Reuse**: cloud-platform workflows can serve other AWS environments, not only this TRE.
+4. **Security boundaries**: AWS account and governance code stays separate from build/deployment automation.
+5. **Different audiences**: platform operators manage tre-platform-core; application and infrastructure teams consume cloud-platform-core.
+6. **Independent lifecycl**e: the TRE foundation can remain stable while workflows evolve frequently.
+
+The dependency direction is intentionally one-way:
+
+cloud-platform-core → **deploys into** → tre-platform-core-managed AWS environments
+
 This project follows AWS guidance, mainly
 [Building Trusted Research Environments on
 AWS](https://aws.amazon.com/blogs/publicsector/building-trusted-research-environments-on-aws/),
