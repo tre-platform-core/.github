@@ -2,9 +2,9 @@
 
 ## tre-platform-core
 
-`tre-platform-core` is a small, AWS-based Trusted Research Environment (TRE)
+`tre-platform-core` is a template for a small, AWS-based Trusted Research Environment (TRE)
 for working with sensitive research workloads in a controlled cloud
-environment. It is the platform and documentation space for the environment:
+environment for research. It is the platform and documentation space for the environment:
 the goal is to make account boundaries, access controls, data movement, and
 operational procedures explicit and reproducible, using IaC to encode "everything as code".
 
